@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YoRo 3D — 3D Printed Products & Printing Services</title>
+<meta name="description" content="Shop ready-made 3D printed models or get your own designs printed, modeled and finished by YoRo 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1640; --ink-2:#4B4670; --muted:#7D799B;
+    --bg:#F5F3FF; --card:#FFFFFF; --line:#E6E2F7;
+    --pink:#FF4F9A; --pink-soft:#FFE1EE;
+    --blue:#3D5AFE; --blue-soft:#E1E6FF;
+    --yellow:#FFD23F; --yellow-soft:#FFF4CC;
+    --mint:#2ED3A0; --mint-soft:#D9F8EE;
+    --peach:#FF9A62; --peach-soft:#FFE7DA;
+    --radius:28px;
+    --shadow:0 20px 50px -20px rgba(43,30,120,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Outfit",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;overflow-x:hidden}
+  h1,h2,h3,.display{font-family:"Fredoka",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  img,svg,canvas{display:block}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{width:min(1200px,100% - 32px);margin-inline:auto}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:sticky;top:14px;z-index:50;margin-top:14px}
+  .nav-inner{display:flex;align-items:center;gap:24px;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-radius:999px;padding:10px 10px 10px 24px;box-shadow:0 10px 30px -18px rgba(43,30,120,.35)}
+  .logo{display:flex;align-items:center;gap:10px;font-family:"Fredoka";font-weight:700;font-size:1.45rem}
+  .logo-mark{width:34px;height:34px;display:grid;place-items:center}
+  .logo .dot{color:var(--pink);margin-left:-10px}
+  .nav-links{display:flex;gap:6px;margin-inline:auto}
+  .nav-links a{padding:8px 16px;border-radius:999px;font-weight:500;color:var(--ink-2);transition:.2s}
+  .nav-links a:hover{background:var(--bg);color:var(--ink)}
+  .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:.72rem;font-weight:700;margin-left:6px}
+  .nav-actions{display:flex;gap:8px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;transition:transform .15s, box-shadow .2s, background .2s}
+  .btn:active{transform:scale(.97)}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-dark:hover{box-shadow:0 10px 24px -10px var(--ink)}
+  .btn-pink{background:var(--pink);color:#fff}
+  .btn-pink:hover{box-shadow:0 10px 24px -8px var(--pink)}
+  .btn-ghost{background:var(--bg)}
+  .btn-ghost:hover{background:var(--line)}
+  .cart-btn{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--bg)}
+  .cart-btn .badge{position:absolute;top:-2px;right:-4px;margin:0;transition:transform .25s}
+  .cart-btn .badge.bump{transform:scale(1.35)}
+  .menu-btn{display:none}
+  .logo .three{display:inline-grid;place-items:center;background:var(--pink);color:#fff;font-size:.72rem;line-height:1;padding:4px 6px 3px;border-radius:7px;margin-left:-6px;transform:translateY(-7px) rotate(-8deg);box-shadow:0 4px 10px -4px var(--pink)}
+  .nav-links a[aria-current]{background:var(--bg);color:var(--ink)}
+  .bulk-btn{padding:11px 20px}
+  .bulk-btn svg{flex:none}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:40px 0 60px}
+  .hero::before{content:"";position:absolute;inset:-120px 0 0;z-index:-1;
+    background:radial-gradient(60% 60% at 80% 30%, #E3D9FF 0%, transparent 70%),
+               radial-gradient(40% 50% at 10% 70%, #FFE0EF 0%, transparent 70%),
+               radial-gradient(50% 40% at 50% 0%, #DDF0FF 0%, transparent 70%)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;min-height:600px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 16px 6px 6px;font-weight:500;font-size:.92rem;box-shadow:0 6px 20px -12px rgba(43,30,120,.4)}
+  .eyebrow span{background:var(--mint-soft);color:#0E8F68;border-radius:999px;padding:3px 10px;font-weight:600;font-size:.8rem}
+  .hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem);font-weight:700;margin:22px 0 20px}
+  .scribble{position:relative;white-space:nowrap}
+  .scribble svg{position:absolute;left:-4%;width:108%;bottom:-6px;height:22px;z-index:-1}
+  .circled{position:relative;display:inline-block;padding:0 .12em}
+  .circled svg{position:absolute;inset:-14% -8%;width:116%;height:128%;overflow:visible}
+  .circled path{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.4s .4s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .grad-text{background:linear-gradient(90deg,var(--blue),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:1.15rem;color:var(--ink-2);max-width:480px}
+  .upload-pill{margin-top:32px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 8px 8px 22px;max-width:500px;box-shadow:var(--shadow)}
+  .upload-pill label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;min-width:0}
+  .upload-pill .tag{font-weight:600;color:var(--pink);display:flex;gap:8px;align-items:center;white-space:nowrap}
+  .upload-pill .sep{width:1px;height:22px;background:var(--line)}
+  .upload-pill .fname{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .upload-pill input{position:absolute;width:1px;height:1px;opacity:0}
+  .round-go{width:52px;height:52px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;flex:none;transition:transform .2s}
+  .round-go:hover{transform:rotate(-20deg) scale(1.05)}
+  .hero-sub{display:flex;gap:22px;align-items:center;margin-top:26px;flex-wrap:wrap}
+  .play{display:flex;align-items:center;gap:12px;font-weight:600}
+  .play i{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -10px rgba(43,30,120,.5)}
+  .avatars{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--ink-2)}
+  .avatars div{display:flex}
+  .avatars b{width:34px;height:34px;border-radius:50%;border:3px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font-size:.8rem;color:#fff}
+  .avatars b:first-child{margin-left:0}
+
+  .stage{position:relative;aspect-ratio:1/1;width:100%;max-width:600px;justify-self:center}
+  .stage canvas{width:100%!important;height:100%!important}
+  .float-card{position:absolute;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:20px;padding:12px 16px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;font-size:.9rem;animation:bob 5s ease-in-out infinite}
+  .float-card strong{display:block;font-family:"Fredoka";font-size:1.05rem}
+  .float-card small{color:var(--muted)}
+  .float-card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+  .fc-1{top:10%;left:-2%}
+  .fc-2{bottom:14%;right:-2%;animation-delay:-2.5s}
+  .progress{width:120px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink));border-radius:99px}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+
+  /* ---------- MARKETS + STATS ---------- */
+  .markets{display:flex;align-items:center;gap:36px;flex-wrap:wrap;color:#B3AFCB;font-family:"Fredoka";font-weight:600;font-size:1.5rem}
+  .markets small{font-family:"Outfit";font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .markets a{transition:color .2s}
+  .markets a:hover{color:var(--ink)}
+
+  .panel{background:#fff;border-radius:40px;padding:72px 56px;position:relative;overflow:hidden}
+  .stats{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;align-items:center;margin-top:56px}
+  .stats h2{font-size:clamp(2rem,3.6vw,3rem)}
+  .stats-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px 32px}
+  .stats-grid svg.curve{position:absolute;inset:-30px -60px;width:calc(100% + 120px);height:calc(100% + 60px);z-index:0;pointer-events:none}
+  .stat{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+  .stat:nth-child(odd){transform:translateY(40px)}
+  .stat .ic{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .stat strong{font-family:"Fredoka";font-size:1.5rem;display:block}
+  .stat small{color:var(--muted)}
+
+  /* ---------- SECTION HEAD ---------- */
+  section{padding:100px 0 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2.2rem,4.4vw,3.6rem);max-width:640px}
+  .sec-head p{color:var(--ink-2);max-width:380px}
+  .kicker{display:inline-block;font-weight:600;color:var(--pink);margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+
+  /* ---------- SHOP ---------- */
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+  .chip{padding:10px 18px;border-radius:999px;background:#fff;font-weight:500;color:var(--ink-2);transition:.2s}
+  .chip:hover{color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+  .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .product{background:#fff;border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;transition:transform .25s, box-shadow .25s}
+  .product:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .product .thumb{aspect-ratio:1/1;border-radius:20px;display:grid;place-items:center;position:relative;overflow:hidden}
+  .product .thumb svg{width:70%;height:70%;transition:transform .4s}
+  .product:hover .thumb svg{transform:scale(1.08) rotate(-3deg)}
+  .product .tag{position:absolute;top:12px;left:12px;background:#fff;padding:4px 10px;border-radius:999px;font-size:.75rem;font-weight:600}
+  .product .body{padding:14px 8px 6px;display:flex;flex-direction:column;flex:1}
+  .product h3{font-size:1.2rem;font-weight:600}
+  .product .meta{color:var(--muted);font-size:.88rem;margin:2px 0 14px}
+  .product .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+  .price{font-family:"Fredoka";font-weight:600;font-size:1.3rem}
+  .add{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:.2s}
+  .add:hover{background:var(--pink);transform:rotate(90deg)}
+  .add.done{background:var(--mint)}
+  .shop-foot{margin-top:32px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+
+  /* ---------- SERVICES ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .service{background:#fff;border-radius:var(--radius);padding:32px;position:relative;overflow:hidden;transition:transform .25s}
+  .service:hover{transform:translateY(-4px)}
+  .service.big{grid-row:span 2;background:var(--ink);color:#fff;display:flex;flex-direction:column}
+  .service.big p{color:#C9C5E8}
+  .service .ic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;margin-bottom:22px}
+  .service h3{font-size:1.5rem;font-weight:600;margin-bottom:8px}
+  .service p{color:var(--ink-2)}
+  .service ul{list-style:none;margin-top:18px;display:grid;gap:8px}
+  .service li{display:flex;gap:10px;align-items:center}
+  .service li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:none}
+  .service .more{margin-top:auto;padding-top:28px}
+  .service .from{position:absolute;top:28px;right:28px;font-size:.82rem;color:var(--muted)}
+  .service .from b{color:var(--ink);font-family:"Fredoka";font-size:1.05rem}
+  .big-art{margin:20px auto 0;width:80%}
+
+  /* ---------- PROCESS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+  .step{position:relative;padding:28px;border-radius:var(--radius);background:#fff}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:"Fredoka";font-weight:700;font-size:3.4rem;color:var(--line);line-height:1;display:block;margin-bottom:14px}
+  .step h3{font-size:1.3rem;font-weight:600;margin-bottom:6px}
+  .step p{color:var(--ink-2);font-size:.95rem}
+  .step:not(:last-child)::after{content:"";position:absolute;top:52px;right:-18px;width:16px;height:2px;border-top:2px dashed #CFC9EE}
+
+  /* ---------- QUOTE ---------- */
+  .quote{display:grid;grid-template-columns:1.2fr 1fr;gap:20px}
+  .q-form{background:#fff;border-radius:var(--radius);padding:36px;display:grid;gap:22px}
+  .q-form h3{font-size:1.6rem}
+  .field label{display:block;font-weight:600;margin-bottom:10px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg button{padding:10px 16px;border-radius:14px;background:var(--bg);font-weight:500;color:var(--ink-2);transition:.2s;text-align:left}
+  .seg button small{display:block;font-size:.75rem;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+  .seg button[aria-pressed="true"] small{color:#D5DCFF}
+  input[type=range]{width:100%;accent-color:var(--pink)}
+  .range-row{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-top:4px}
+  .qty{display:inline-flex;align-items:center;background:var(--bg);border-radius:14px}
+  .qty button{width:44px;height:44px;font-size:1.3rem;font-weight:600}
+  .qty output{min-width:40px;text-align:center;font-weight:600}
+  .q-result{background:linear-gradient(160deg,var(--blue) 0%,#7B4BFF 55%,var(--pink) 120%);color:#fff;border-radius:var(--radius);padding:36px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .q-result::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);right:-100px;bottom:-100px}
+  .q-result .total{font-family:"Fredoka";font-size:4rem;font-weight:700;line-height:1;margin:10px 0 6px}
+  .q-result dl{display:grid;grid-template-columns:1fr auto;gap:10px;margin:26px 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
+  .q-result dt{opacity:.8}
+  .q-result dd{font-weight:600;text-align:right}
+  .q-result .btn{margin-top:auto;background:#fff;color:var(--ink);justify-content:center;position:relative;z-index:1}
+
+  /* ---------- MATERIALS ---------- */
+  .marquee{overflow:hidden;padding:28px 0;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marquee-track{display:flex;gap:16px;width:max-content;animation:scroll 32s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .mat{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:10px 22px 10px 10px;font-weight:600;white-space:nowrap}
+  .mat i{width:34px;height:34px;border-radius:50%;box-shadow:inset -4px -4px 8px rgba(0,0,0,.15), inset 4px 4px 8px rgba(255,255,255,.5)}
+  .mat small{color:var(--muted);font-weight:400}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- TESTIMONIALS ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{background:#fff;border-radius:var(--radius);padding:30px}
+  .stars{color:#FFB800;letter-spacing:2px;margin-bottom:14px}
+  .review p{font-size:1.05rem}
+  .who{display:flex;gap:12px;align-items:center;margin-top:22px}
+  .who b{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Fredoka"}
+  .who small{display:block;color:var(--muted)}
+
+  /* ---------- CTA + FOOTER ---------- */
+  .cta{margin-top:100px;background:var(--ink);color:#fff;border-radius:40px;padding:64px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+  .cta h2{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+  .cta p{color:#C9C5E8;margin:14px 0 28px;max-width:460px}
+  .cta form{display:flex;gap:8px;background:rgba(255,255,255,.1);padding:8px;border-radius:999px;max-width:460px}
+  .cta input{flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:0 16px;font:inherit;outline:none}
+  .cta input::placeholder{color:#9A95C2}
+  .cta-art{display:grid;place-items:center}
+  .cta-art svg{width:100%;max-width:340px;animation:bob 6s ease-in-out infinite}
+  footer{padding:72px 0 40px}
+  .foot{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:32px}
+  .foot h4{font-family:"Fredoka";font-weight:600;font-size:1.1rem;margin-bottom:14px}
+  .foot ul{list-style:none;display:grid;gap:8px;color:var(--ink-2)}
+  .foot a:hover{color:var(--pink)}
+  .foot p{color:var(--ink-2);margin-top:12px;max-width:300px}
+  .copy{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;flex-wrap:wrap;gap:12px}
+
+  /* ---------- LOGO ---------- */
+  .brand-logo{width:38px;height:38px;border-radius:12px;box-shadow:0 6px 16px -8px rgba(61,90,254,.6)}
+
+  /* ---------- BOOK A CALL ---------- */
+  .book{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:stretch}
+  .maker{background:#fff;border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:24px}
+  .maker-photo{position:relative;aspect-ratio:1/1;border-radius:24px;display:grid;place-items:center;overflow:hidden;
+    background:radial-gradient(70% 70% at 30% 20%,#E3D9FF 0%,transparent 70%),radial-gradient(60% 60% at 80% 90%,#FFE0EF 0%,transparent 70%),var(--bg)}
+  .maker-photo .blob{position:absolute;width:70%;aspect-ratio:1;border-radius:42% 58% 55% 45%/50% 40% 60% 50%;background:linear-gradient(135deg,#C9BCFF,#FFC2DD);animation:morph 9s ease-in-out infinite;opacity:.7}
+  .maker-art{position:relative;width:74%;animation:bob 5s ease-in-out infinite}
+  @keyframes morph{50%{border-radius:58% 42% 45% 55%/40% 60% 40% 60%;transform:rotate(20deg)}}
+  @keyframes wave{50%{transform:rotate(-14deg)}}
+  .chip-float{position:absolute;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;box-shadow:var(--shadow);display:flex;gap:6px;align-items:center;animation:bob 5s ease-in-out infinite}
+  .cf-1{top:8%;left:6%}
+  .cf-2{top:46%;right:5%;animation-delay:-1.6s}
+  .cf-3{bottom:8%;left:10%;animation-delay:-3.2s}
+  .maker-info h3{font-size:1.7rem;margin-bottom:8px}
+  .maker-info p{color:var(--ink-2)}
+  .agenda{list-style:none;display:grid;gap:10px;margin-top:16px}
+  .agenda li{display:flex;gap:12px;align-items:center;font-weight:500}
+  .agenda b{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-family:"Fredoka";flex:none}
+  .cal-card{background:#fff;border-radius:var(--radius);padding:12px;display:flex;flex-direction:column;min-height:640px}
+  .cal-inline{flex:1;width:100%;min-height:600px;overflow:auto;border-radius:20px;position:relative}
+  .cal-loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;color:var(--muted)}
+  .cal-loading .spinner{width:40px;height:40px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pink);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cal-fallback-link{display:block;text-align:center;padding:12px;font-size:.9rem;color:var(--muted)}
+  .cal-fallback-link:hover{color:var(--pink)}
+  @media (max-width:960px){.book{grid-template-columns:1fr}.maker{display:grid;grid-template-columns:1fr 1fr;align-items:center}}
+  @media (max-width:560px){.maker{grid-template-columns:1fr;padding:20px}.cal-card{padding:6px}}
+
+  /* ---------- TOAST ---------- */
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:500;z-index:100;transition:transform .35s cubic-bezier(.2,1.4,.4,1);display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+  .toast.show{transform:translate(-50%,0);visibility:visible}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1024px){
+    .products{grid-template-columns:repeat(3,1fr)}
+    .services{grid-template-columns:1fr 1fr}
+    .service.big{grid-row:auto;grid-column:span 2}
+    .steps{grid-template-columns:1fr 1fr}
+    .step::after{display:none}
+    .stats{grid-template-columns:1fr}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:24px;padding:12px;box-shadow:var(--shadow)}
+    .menu-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--bg)}
+    .nav-inner{position:relative;justify-content:space-between}
+    .nav-actions .btn-ghost{display:none}
+    .hero-grid{grid-template-columns:1fr;min-height:0}
+    .stage{max-width:460px}
+    .quote,.cta{grid-template-columns:1fr}
+    .reviews{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr 1fr}
+    .panel{padding:48px 24px}
+    .cta{padding:44px 28px}
+  }
+  @media (max-width:560px){
+    .products{grid-template-columns:1fr 1fr;gap:12px}
+    .product .body{padding:10px 4px 2px}
+    .product h3{font-size:1rem}
+    .services{grid-template-columns:1fr}
+    .service.big{grid-column:auto}
+    .steps{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:1fr;gap:24px}
+    .stat:nth-child(odd){transform:none}
+    .stats-grid svg.curve{display:none}
+    .nav-actions .btn-dark{display:none}
+    .q-form,.q-result{padding:26px}
+    .q-result .total{font-size:3rem}
+    .float-card{font-size:.8rem;padding:10px 12px}
+    .fc-1{left:0}.fc-2{right:0}
+    .upload-pill .tag span{display:none}
+    .bulk-btn{padding:10px 14px;font-size:.9rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .circled path{stroke-dashoffset:0}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav wrap">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="YoRo 3D home">
+      <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+      YoRo<span class="three">3D</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="products.html">Products</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="products.html#cart" class="cart-btn" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </a>
+      <a href="index.html?bulk=1#quote" class="btn btn-pink bulk-btn" id="bulkBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>Bulk Order</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" style="padding-top:40px">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span>New</span> Custom name keychains, shipped in 24 h</div>
+      <h1>
+        <span class="circled">Ideas
+          <svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 60 C10 20 120 5 180 30 C215 48 170 92 95 92 C30 92 2 70 30 40" fill="none" stroke="#3D5AFE" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>, printed<br>
+        <span class="scribble">layer by layer
+          <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C80 2 200 4 296 10 L292 16 C190 12 90 12 8 18Z" fill="#FFD23F"/></svg>
+        </span><br>
+        <span class="grad-text">with YoRo 3D!</span>
+      </h1>
+      <p class="lead">Shop ready-to-ship 3D printed models, or send us your file and we'll design, print and finish it for you. Same-week delivery, any color you like.</p>
+
+      <form class="upload-pill" id="uploadForm" onsubmit="return false">
+        <label for="file">
+          <span class="tag">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 18v2h16v-2"/></svg>
+            <span>Your model</span>
+          </span>
+          <span class="sep"></span>
+          <span class="fname" id="fname">Drop an .STL, .OBJ or .3MF file</span>
+          <input type="file" id="file" accept=".stl,.obj,.3mf,.step,.stp">
+        </label>
+        <a href="#quote" class="round-go" aria-label="Get a quote">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </form>
+
+      <div class="hero-sub">
+        <a href="#process" class="play"><i><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></i> See how it works</a>
+        <div class="avatars">
+          <div><b style="background:#FF4F9A">A</b><b style="background:#3D5AFE">M</b><b style="background:#2ED3A0">J</b><b style="background:#FF9A62">+</b></div>
+          <span><strong style="color:var(--ink)">4.9★</strong> from 2,300+ makers</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="float-card fc-1">
+        <span class="ic" style="background:var(--blue-soft)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="3" width="16" height="6" rx="2"/><path d="M12 9v5M9 14h6l-3 4z"/><path d="M3 21h18"/></svg>
+        </span>
+        <div><strong>Now printing</strong><small id="layerTxt">Layer 0 / 64</small><div class="progress"><i id="bar"></i></div></div>
+      </div>
+      <div class="float-card fc-2">
+        <span class="ic" style="background:var(--mint-soft)">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E8F68" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+        </span>
+        <div><strong>0.12 mm</strong><small>layer precision</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- marketplaces -->
+  <div class="wrap" style="margin-top:30px">
+    <div class="markets">
+      <small>Also find us on</small>
+      <a href="#">Etsy</a><a href="#">amazon</a><a href="#">eBay</a><a href="#">Shopify</a><a href="#">Printables</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<div class="wrap">
+  <div class="panel reveal">
+    <div class="stats" style="margin-top:0">
+      <h2>We print it.<br>&nbsp;&nbsp;You enjoy it.</h2>
+      <div class="stats-grid">
+        <svg class="curve" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 260 C120 300 160 120 260 120 S400 280 480 220 S600 60 700 60" fill="none" stroke="#E2DCF8" stroke-width="2" stroke-dasharray="6 8"/>
+        </svg>
+        <div class="stat">
+          <span class="ic" style="background:var(--yellow-soft)">
+            <svg width="38" height="38" viewBox="0 0 40 40"><rect x="8" y="12" width="24" height="20" rx="4" fill="#FFD23F"/><path d="M8 18h24" stroke="#1B1640" stroke-width="2"/><circle cx="20" cy="25" r="3" fill="#1B1640"/><path d="M14 12V8h12v4" fill="none" stroke="#1B1640" stroke-width="2"/></svg>
+          </span>
+          <div><strong data-count="12000" data-suffix="+">0</strong><small>Prints shipped</small></div>
+        </div>
+        <div class="stat">
+          <span class="ic" style="background:var(--pink-soft)">
+            <svg width="38" height="38" viewBox="0 0 40 40"><path d="M20 6 33 13v14L20 34 7 27V13z" fill="#FF4F9A"/><path d="M20 6 33 13 20 20 7 13z" fill="#FF8FBF"/><path d="M20 20v14" stroke="#fff" stroke-width="1.5"/></svg>
+          </span>
+          <div><strong data-count="850" data-suffix="+">0</strong><small>Models in our shop</small></div>
+        </div>
+        <div class="stat">
+          <span class="ic" style="background:var(--blue-soft)">
+            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="20" cy="21" r="13" fill="#3D5AFE"/><path d="M20 13v8l5 4" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+          </span>
+          <div><strong data-count="48" data-suffix="h">0</strong><small>Average turnaround</small></div>
+        </div>
+        <div class="stat">
+          <span class="ic" style="background:var(--mint-soft)">
+            <svg width="38" height="38" viewBox="0 0 40 40"><circle cx="13" cy="15" r="6" fill="#2ED3A0"/><circle cx="27" cy="15" r="6" fill="#FFD23F"/><circle cx="20" cy="27" r="6" fill="#FF4F9A"/></svg>
+          </span>
+          <div><strong data-count="30" data-suffix="+">0</strong><small>Materials & colors</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SHOP ================= -->
+<section id="shop">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">The shop</span><h2>Ready-to-ship models, printed with love</h2></div>
+      <p>Every piece is printed to order in our studio, sanded, and quality checked by hand before it ships.</p>
+    </div>
+    <div class="chips reveal" role="group" aria-label="Filter products">
+      <button class="chip" aria-pressed="true" data-filter="all">All</button>
+      <button class="chip" aria-pressed="false" data-filter="decor">Home Decor</button>
+      <button class="chip" aria-pressed="false" data-filter="kitchen">Kitchen Gadgets</button>
+      <button class="chip" aria-pressed="false" data-filter="office">Office Organizers</button>
+      <button class="chip" aria-pressed="false" data-filter="lighting">Light Fixtures</button>
+      <button class="chip" aria-pressed="false" data-filter="keychains">Custom Keychains</button>
+    </div>
+    <div class="products" id="products"></div>
+    <div class="shop-foot reveal">
+      <a href="products.html" class="btn btn-dark">Browse the full shop →</a>
+      <a href="#" class="btn btn-ghost" style="background:#fff">Visit our Etsy store ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Services</span><h2>Got an idea? We'll make it real.</h2></div>
+      <p>From one-off gifts to production runs of 1,000 parts. Tell us what you need and we handle the rest.</p>
+    </div>
+    <div class="services">
+      <article class="service big reveal">
+        <span class="ic" style="background:var(--pink)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="6" rx="2"/><path d="M12 9v5M9 14h6l-3 4z"/><path d="M3 21h18"/></svg>
+        </span>
+        <h3>Custom 3D printing</h3>
+        <p>Upload your file, pick a material and color, and we print it on our fleet of FDM and resin printers.</p>
+        <ul>
+          <li>FDM and high-detail resin (SLA)</li>
+          <li>Build volume up to 50 × 50 × 50 cm</li>
+          <li>Layer heights down to 0.025 mm</li>
+        </ul>
+        <svg class="big-art" viewBox="0 0 240 150" aria-hidden="true">
+          <ellipse cx="120" cy="136" rx="96" ry="10" fill="#2D2660"/>
+          <rect x="40" y="118" width="160" height="14" rx="7" fill="#3A3275"/>
+          <g fill="#FF4F9A"><rect x="88" y="104" width="64" height="12" rx="6"/><rect x="92" y="90" width="56" height="12" rx="6" fill="#FF6FAE"/><rect x="96" y="76" width="48" height="12" rx="6" fill="#FF8FBF"/><rect x="100" y="62" width="40" height="12" rx="6" fill="#FFB0D2" opacity=".6"/></g>
+          <rect x="20" y="14" width="200" height="10" rx="5" fill="#3A3275"/>
+          <rect x="104" y="18" width="32" height="26" rx="8" fill="#FFD23F"/>
+          <path d="M114 44h12l-6 12z" fill="#FFD23F"/>
+        </svg>
+        <a href="#quote" class="btn btn-pink more" style="align-self:flex-start">Get an instant quote →</a>
+      </article>
+
+      <article class="service reveal">
+        <span class="from">from <b>$45</b></span>
+        <span class="ic" style="background:var(--blue-soft)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3D5AFE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12v9M12 12 4 7.5"/></svg>
+        </span>
+        <h3>3D modeling & design</h3>
+        <p>No file? Send a sketch, photo or idea. Our designers model it in CAD and send previews to approve.</p>
+      </article>
+
+      <article class="service reveal">
+        <span class="from">from <b>$25</b></span>
+        <span class="ic" style="background:var(--yellow-soft)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C99400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l4 9a3 3 0 0 1-3 4H8a3 3 0 0 1-3-4l4-9z"/><path d="M8 13h8"/></svg>
+        </span>
+        <h3>Rapid prototyping</h3>
+        <p>Test fit, form and function fast. Go from CAD to a part in your hands in 24–48 hours.</p>
+      </article>
+
+      <article class="service reveal">
+        <span class="from">from <b>$15</b></span>
+        <span class="ic" style="background:var(--mint-soft)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0E8F68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3 9 13l-2 5 5-2L22 6z"/><path d="M4 20c2 0 3-1 3-2"/></svg>
+        </span>
+        <h3>Painting & finishing</h3>
+        <p>Sanding, priming, hand painting and smoothing, for display-ready pieces and cosplay props.</p>
+      </article>
+
+      <article class="service reveal">
+        <span class="from">bulk <b>−40%</b></span>
+        <span class="ic" style="background:var(--peach-soft)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E0652A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="8" height="8" rx="2"/><rect x="13" y="12" width="8" height="8" rx="2"/><rect x="8" y="3" width="8" height="8" rx="2"/></svg>
+        </span>
+        <h3>Small-batch production</h3>
+        <p>Run 10 to 1,000 units for your product, merch or Etsy shop, with volume pricing.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">How it works</span><h2>From file to front door in 4 steps</h2></div>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Upload or describe</h3><p>Drop in a 3D file, or tell us your idea and we'll model it for you.</p></div>
+      <div class="step reveal"><h3>Get a quote</h3><p>See an instant price, then pick material, color, finish and quantity.</p></div>
+      <div class="step reveal"><h3>We print & finish</h3><p>Your part is printed, cleaned and checked by hand. We send photos before it ships.</p></div>
+      <div class="step reveal"><h3>Delivered</h3><p>Packed in plastic-free packaging and shipped tracked, usually within 48 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUOTE ================= -->
+<section id="quote">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Instant quote</span><h2>What will it cost? Find out now.</h2></div>
+      <p>This is an estimate. You'll get an exact price after we check your file, usually within an hour.</p>
+    </div>
+    <div class="quote reveal">
+      <div class="q-form">
+        <div class="field">
+          <label>Material</label>
+          <div class="seg" id="matSeg">
+            <button aria-pressed="true" data-rate="0.09" data-name="PLA">PLA<small>Everyday, matte</small></button>
+            <button aria-pressed="false" data-rate="0.12" data-name="PETG">PETG<small>Tough, outdoor</small></button>
+            <button aria-pressed="false" data-rate="0.22" data-name="Resin">Resin<small>Ultra-detail</small></button>
+            <button aria-pressed="false" data-rate="0.18" data-name="TPU">TPU<small>Flexible</small></button>
+            <button aria-pressed="false" data-rate="0.28" data-name="Nylon CF">Nylon CF<small>Engineering</small></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="size">Approx. size: <span id="sizeOut">10 cm</span></label>
+          <input type="range" id="size" min="2" max="40" value="10">
+          <div class="range-row"><span>2 cm</span><span>40 cm</span></div>
+        </div>
+        <div class="field">
+          <label>Finish</label>
+          <div class="seg" id="finSeg">
+            <button aria-pressed="true" data-add="0" data-name="Raw">Raw print</button>
+            <button aria-pressed="false" data-add="8" data-name="Sanded">Sanded & primed</button>
+            <button aria-pressed="false" data-add="25" data-name="Painted">Hand painted</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Quantity</label>
+          <div class="qty"><button id="qMinus" aria-label="Decrease">−</button><output id="qOut">1</output><button id="qPlus" aria-label="Increase">+</button></div>
+        </div>
+      </div>
+      <aside class="q-result" aria-live="polite">
+        <span style="opacity:.85">Estimated total</span>
+        <div class="total" id="total">$0</div>
+        <span style="opacity:.85" id="perUnit">$0 per piece</span>
+        <dl>
+          <dt>Material</dt><dd id="rMat">PLA</dd>
+          <dt>Finish</dt><dd id="rFin">Raw print</dd>
+          <dt>Print time</dt><dd id="rTime">~3 h</dd>
+          <dt>Ships in</dt><dd id="rShip">2 days</dd>
+        </dl>
+        <a href="#contact" class="btn">Request exact quote →</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MATERIALS ================= -->
+<div class="marquee" aria-label="Materials we print with">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ================= REVIEWS ================= -->
+<section style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Happy makers</span><h2>Loved by hobbyists & startups</h2></div>
+    </div>
+    <div class="reviews">
+      <figure class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The dragon I ordered for my son is incredible. The silk finish shimmers in the light, and it arrived two days after I ordered."</p>
+        <figcaption class="who"><b style="background:var(--pink)">S</b><div><strong>Sara K.</strong><small>Shop customer</small></div></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We went through 6 prototype versions of our enclosure in two weeks. Fast, accurate, and they flagged a wall-thickness issue before printing."</p>
+        <figcaption class="who"><b style="background:var(--blue)">D</b><div><strong>Daniel R.</strong><small>Hardware startup founder</small></div></figcaption>
+      </figure>
+      <figure class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I only had a napkin sketch of a cosplay helmet. They modeled it, printed it and hand-finished it. It looks like a movie prop."</p>
+        <figcaption class="who"><b style="background:var(--mint)">L</b><div><strong>Lina P.</strong><small>Design & print client</small></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<div class="wrap" id="contact">
+  <div class="cta reveal">
+    <div>
+      <h2>Let's print something amazing together.</h2>
+      <p>Tell us about your project, or join the newsletter to get new model drops and 10% off your first order.</p>
+      <a href="#book" class="btn btn-pink" style="margin-bottom:14px">📅 Book a free 15-min call</a>
+      <form id="ctaForm">
+        <input type="email" placeholder="Your email address" aria-label="Email address" required>
+        <button class="btn btn-pink" type="submit">Get 10% off</button>
+      </form>
+    </div>
+    <div class="cta-art" aria-hidden="true">
+      <svg viewBox="0 0 300 260">
+        <ellipse cx="150" cy="238" rx="110" ry="12" fill="#2D2660"/>
+        <path d="M150 30 250 85v100l-100 55-100-55V85z" fill="#3D5AFE"/>
+        <path d="M150 30 250 85l-100 55L50 85z" fill="#6E86FF"/>
+        <path d="M150 140v100l100-55V85z" fill="#2A44D9"/>
+        <g stroke="#ffffff" stroke-opacity=".14" stroke-width="2">
+          <path d="M50 100 150 155 250 100"/><path d="M50 115 150 170 250 115"/><path d="M50 130 150 185 250 130"/><path d="M50 145 150 200 250 145"/><path d="M50 160 150 215 250 160"/><path d="M50 175 150 230 250 175"/>
+        </g>
+        <circle cx="70" cy="40" r="16" fill="#FFD23F"/>
+        <rect x="232" y="20" width="34" height="34" rx="10" fill="#FF4F9A" transform="rotate(18 249 37)"/>
+        <circle cx="262" cy="200" r="10" fill="#2ED3A0"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ================= BOOK A CALL (Cal.com) ================= -->
+<section id="book">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="kicker">Let's talk</span><h2>Book a free <span class="scribble">15-minute call
+        <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C80 2 200 4 296 10 L292 16 C190 12 90 12 8 18Z" fill="#FFD23F"/></svg></span></h2></div>
+      <p>Pick a time that suits you. We'll talk through your idea, materials, timeline and budget. No pressure, no sales pitch.</p>
+    </div>
+
+    <div class="book reveal">
+      <!-- left: you -->
+      <div class="maker">
+        <div class="maker-photo">
+          <div class="blob" aria-hidden="true"></div>
+          <svg class="maker-art" viewBox="0 0 260 260" aria-hidden="true">
+            <ellipse cx="130" cy="236" rx="80" ry="10" fill="#1B1640" opacity=".12"/>
+            <!-- printer body -->
+            <rect x="52" y="40" width="156" height="180" rx="34" fill="#fff"/>
+            <rect x="52" y="186" width="156" height="34" rx="17" fill="#EDE8FF"/>
+            <!-- screen face -->
+            <rect x="74" y="62" width="112" height="78" rx="22" fill="#1B1640"/>
+            <ellipse cx="108" cy="98" rx="9" ry="11" fill="#fff"><animate attributeName="ry" values="11;11;1;11" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse>
+            <ellipse cx="152" cy="98" rx="9" ry="11" fill="#fff"><animate attributeName="ry" values="11;11;1;11" keyTimes="0;.9;.95;1" dur="4s" repeatCount="indefinite"/></ellipse>
+            <path d="M116 120q14 10 28 0" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <circle cx="92" cy="116" r="6" fill="#FF4F9A" opacity=".6"/>
+            <circle cx="168" cy="116" r="6" fill="#FF4F9A" opacity=".6"/>
+            <!-- nozzle + printed layers -->
+            <path d="M120 146h20v10l-10 9-10-9z" fill="#FFD23F"/>
+            <rect x="98" y="170" width="64" height="7" rx="3.5" fill="#7B4BFF"/>
+            <rect x="94" y="178" width="72" height="7" rx="3.5" fill="#A06BFF"/>
+            <rect x="90" y="186" width="80" height="7" rx="3.5" fill="#FF4F9A"/>
+            <!-- waving arm -->
+            <g style="transform-origin:208px 120px;animation:wave 2.4s ease-in-out infinite">
+              <path d="M206 120q30-10 34-44" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+              <circle cx="240" cy="72" r="13" fill="#FFD23F"/>
+            </g>
+            <path d="M54 130q-24 14-22 44" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round"/>
+            <circle cx="32" cy="178" r="13" fill="#FFD23F"/>
+          </svg>
+          <div class="chip-float cf-1"><span>⏱</span> 15 min</div>
+          <div class="chip-float cf-2"><span>🎥</span> Video call</div>
+          <div class="chip-float cf-3"><span>💸</span> Free</div>
+        </div>
+        <div class="maker-info">
+          <h3>Talk to <span class="grad-text">a real maker</span> 👋</h3>
+          <p>Every custom project is reviewed by the person who'll print it. On the call we'll cover:</p>
+          <ul class="agenda">
+            <li><b style="background:var(--pink-soft);color:var(--pink)">1</b>What you want to make and what it's for</li>
+            <li><b style="background:var(--blue-soft);color:var(--blue)">2</b>The best material, finish and print method</li>
+            <li><b style="background:var(--mint-soft);color:#0E8F68">3</b>A rough price and delivery date</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- right: Cal.com -->
+      <div class="cal-card">
+        <div id="cal-inline" class="cal-inline">
+          <div class="cal-loading"><span class="spinner"></span>Loading calendar…</div>
+        </div>
+        <a class="cal-fallback-link" id="calDirect" href="#" target="_blank" rel="noopener">Calendar not loading? Open it on Cal.com ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="index.html" class="logo" aria-label="YoRo 3D home"><img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">YoRo<span class="three">3D</span></a>
+        <p>An independent 3D print studio making models, prototypes and parts, one layer at a time.</p>
+      </div>
+      <div><h4>Shop</h4><ul><li><a href="products.html?cat=decor">Home Decor</a></li><li><a href="products.html?cat=kitchen">Kitchen Gadgets</a></li><li><a href="products.html?cat=office">Office Organizers</a></li><li><a href="products.html?cat=lighting">Light Fixtures</a></li><li><a href="products.html?cat=keychains">Custom Keychains</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Custom printing</a></li><li><a href="#services">3D modeling</a></li><li><a href="#services">Prototyping</a></li><li><a href="#services">Batch production</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:hello@yoro3d.example">hello@yoro3d.example</a></li><li>Mon–Fri, 9:00–18:00</li><li><a href="#">Instagram</a> · <a href="#">TikTok</a></li></ul></div>
+    </div>
+    <div class="copy"><span>© 2026 YoRo 3D. All rights reserved.</span><span>Printed with renewable energy 🌱</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ============ CAL.COM BOOKING EMBED ============ -->
+<script>
+  /* 👉 SET THIS: your Cal.com username + event slug, e.g. "jane-doe/15min" */
+  const CAL_LINK = "your-username/15min";
+
+  (function(){
+    const box = document.getElementById('cal-inline');
+    const direct = document.getElementById('calDirect');
+    direct.href = "https://cal.com/" + CAL_LINK;
+
+    if (CAL_LINK.startsWith("your-username")) {
+      box.innerHTML = `<div class="cal-loading" style="text-align:center;padding:24px">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#FF4F9A" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <strong style="color:var(--ink);font-family:Fredoka;font-size:1.3rem">Your booking calendar goes here</strong>
+        <span>Set <code>CAL_LINK</code> in index.html to your Cal.com link<br>(e.g. <code>jane-doe/15min</code>) and it will appear here.</span></div>`;
+      direct.style.display = "none";
+      return;
+    }
+
+    // Official Cal.com embed loader
+    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+    Cal("init", "intro15", { origin: "https://cal.com" });
+    Cal.ns.intro15("inline", {
+      elementOrSelector: "#cal-inline",
+      calLink: CAL_LINK,
+      config: { layout: "month_view", theme: "light" }
+    });
+    Cal.ns.intro15("ui", {
+      theme: "light",
+      hideEventTypeDetails: false,
+      layout: "month_view",
+      cssVarsPerTheme: { light: { "cal-brand": "#FF4F9A" } }
+    });
+    const clearLoader = () => box.querySelector('.cal-loading')?.remove();
+    Cal.ns.intro15("on", { action: "linkReady", callback: clearLoader });
+    Cal.ns.intro15("on", { action: "bookingSuccessful", callback: () => toast("🎉 Call booked! Check your email for the invite.") });
+    setTimeout(clearLoader, 8000);
+  })();
+</script>
+
+<script src="assets/shop.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ PRODUCTS (from assets/shop.js) ============ */
+const {art, products, Cart, money} = window.Shop;
+const featured = ["vase","spice","organizer","pendant","keychain","clips","lamp","planter"].map(id=>Shop.byId[id]);
+const grid = document.getElementById('products');
+function renderProducts(f){
+  grid.innerHTML = (f==='all' ? featured : products.filter(p=>p.c===f).slice(0,4)).map((p,i)=>`
+    <article class="product reveal in" style="transition-delay:${i*40}ms">
+      <a href="products.html?cat=${p.c}" class="thumb" style="background:${p.bg}" aria-label="View ${p.n} in the shop">
+        ${p.tag?`<span class="tag">${p.tag}</span>`:''}
+        ${Shop.draw(p)}
+      </a>
+      <div class="body">
+        <h3>${p.n}</h3>
+        <div class="meta">${p.mat} · ${p.m}</div>
+        <div class="row">
+          <span class="price">${money(p.p)}</span>
+          <button class="add" aria-label="Add ${p.n} to cart" data-id="${p.id}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+    </article>`).join('');
+}
+renderProducts('all');
+document.querySelectorAll('.chip').forEach(ch=>ch.addEventListener('click',()=>{
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));
+  ch.setAttribute('aria-pressed','true');
+  renderProducts(ch.dataset.filter);
+}));
+
+/* ============ CART + TOAST ============ */
+const cartCount=document.getElementById('cartCount'), toastEl=document.getElementById('toast');
+let toastT, lastCount=null;
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),2400)}
+Cart.subscribe(c=>{
+  cartCount.textContent=c.count;
+  if(lastCount!==null && c.count!==lastCount){cartCount.classList.add('bump');setTimeout(()=>cartCount.classList.remove('bump'),250)}
+  lastCount=c.count;
+});
+grid.addEventListener('click',e=>{
+  const b=e.target.closest('.add'); if(!b) return;
+  const p=Shop.byId[b.dataset.id];
+  Cart.add(p.id);
+  b.classList.add('done'); setTimeout(()=>b.classList.remove('done'),900);
+  toast(`🛒 ${p.n} added to cart`);
+});
+
+/* ============ UPLOAD ============ */
+document.getElementById('file').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(!f) return;
+  document.getElementById('fname').textContent=f.name;
+  document.getElementById('fname').style.color='var(--ink)';
+  toast(`📦 ${f.name} ready. Set your options below`);
+  setTimeout(()=>document.getElementById('quote').scrollIntoView({behavior:'smooth'}),500);
+});
+document.getElementById('ctaForm').addEventListener('submit',e=>{e.preventDefault();e.target.reset();toast('🎉 Check your inbox for your 10% code!')});
+
+/* ============ MOBILE MENU ============ */
+const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const o=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+navLinks.addEventListener('click',e=>{if(e.target.tagName==='A'){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}});
+
+/* ============ QUOTE CALC ============ */
+let qty=1;
+const segPick=(id)=>{const el=document.getElementById(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;el.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');calc()})};
+segPick('matSeg');segPick('finSeg');
+const size=document.getElementById('size');
+size.addEventListener('input',calc);
+document.getElementById('qMinus').onclick=()=>{qty=Math.max(1,qty-1);calc()};
+document.getElementById('qPlus').onclick=()=>{qty=Math.min(999,qty+1);calc()};
+function calc(){
+  const mat=document.querySelector('#matSeg [aria-pressed=true]'), fin=document.querySelector('#finSeg [aria-pressed=true]');
+  const s=+size.value, rate=+mat.dataset.rate, add=+fin.dataset.add;
+  const vol=Math.pow(s,3)*0.18;                  // cm³ at ~18% infill-equivalent
+  const hours=Math.max(0.5,vol*0.06+s*0.15);
+  let unit=4+vol*rate+hours*0.9+add*(s/10+0.5);
+  const disc=qty>=50?0.6:qty>=10?0.8:1;
+  unit*=disc;
+  const total=unit*qty;
+  document.getElementById('sizeOut').textContent=s+' cm';
+  document.getElementById('qOut').textContent=qty;
+  document.getElementById('total').textContent='$'+Math.round(total).toLocaleString();
+  document.getElementById('perUnit').textContent=`$${unit.toFixed(2)} per piece${disc<1?` · ${Math.round((1-disc)*100)}% bulk discount`:''}`;
+  document.getElementById('rMat').textContent=mat.dataset.name;
+  document.getElementById('rFin').textContent=fin.textContent;
+  document.getElementById('rTime').textContent='~'+(hours<10?hours.toFixed(1):Math.round(hours))+' h';
+  const days=Math.ceil((hours*qty)/40)+(add>10?2:add?1:0)+1;
+  document.getElementById('rShip').textContent=days+(days===1?' day':' days');
+}
+calc();
+/* Bulk Order button → quote calculator with quantity 10 (bulk pricing starts at 10) */
+function startBulk(){ qty=Math.max(qty,10); calc(); }
+if(new URLSearchParams(location.search).has('bulk')) startBulk();
+document.getElementById('bulkBtn').addEventListener('click',e=>{
+  e.preventDefault(); startBulk();
+  document.getElementById('quote').scrollIntoView({behavior:'smooth'});
+  toast('📦 Bulk pricing on: 10+ pieces save 20%, 50+ save 40%');
+});
+
+/* ============ MATERIALS MARQUEE ============ */
+const mats=[["PLA","#FF4F9A","matte, 40+ colors"],["Silk PLA","#B48BFF","metallic sheen"],["PETG","#3D5AFE","tough, outdoor"],["8K Resin","#9A96B5","ultra detail"],["TPU","#2ED3A0","flexible"],["Nylon CF","#2B2B33","engineering"],["Wood PLA","#B07A4A","real wood fibers"],["Glow PLA","#C8FF6B","glows in the dark"],["ASA","#FF9A62","UV resistant"]];
+const mHtml=mats.map(m=>`<div class="mat"><i style="background:${m[1]}"></i>${m[0]} <small>${m[2]}</small></div>`).join('');
+document.getElementById('marquee').innerHTML=mHtml+mHtml;
+
+/* ============ REVEAL + COUNTERS ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(el=>{
+    const end=+el.dataset.count, suf=el.dataset.suffix||'', t0=performance.now();
+    const tick=t=>{const k=Math.min(1,(t-t0)/1400), v=Math.round(end*(1-Math.pow(1-k,3)));el.textContent=v.toLocaleString()+suf;if(k<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ 3D PRINTER HERO (three.js) ============ */
+(function(){
+  const stage=document.getElementById('stage');
+  if(!window.THREE){return}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  stage.prepend(renderer.domElement);
+
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(30,1,0.1,100);
+  cam.position.set(10,8,13); cam.lookAt(0,2.6,0);
+
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd9ccff,0.85));
+  const key=new THREE.DirectionalLight(0xffffff,0.9);
+  key.position.set(5,10,6); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+  key.shadow.camera.left=-6;key.shadow.camera.right=6;key.shadow.camera.top=6;key.shadow.camera.bottom=-6;key.shadow.radius=6;
+  scene.add(key);
+  const rim=new THREE.DirectionalLight(0xff9fd0,0.5); rim.position.set(-6,4,-4); scene.add(rim);
+
+  const mat=(c,r=0.55,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+  const rbox=(w,h,d,c)=>{const g=new THREE.BoxGeometry(w,h,d);const me=new THREE.Mesh(g,mat(c));me.castShadow=me.receiveShadow=true;return me};
+
+  const printer=new THREE.Group(); scene.add(printer);
+
+  // ground shadow catcher
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(6,48),new THREE.ShadowMaterial({opacity:.12}));
+  ground.rotation.x=-Math.PI/2; ground.position.y=-0.01; ground.receiveShadow=true; scene.add(ground);
+
+  // base + bed
+  const base=rbox(5.2,0.5,5.2,0xffffff); base.position.y=0.25; printer.add(base);
+  const bed=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,0.12,64),mat(0x1B1640,0.4));
+  bed.position.y=0.56; bed.receiveShadow=true; printer.add(bed);
+  // frame posts + top bar
+  const postMat=0xEDE8FF;
+  [[-2.3,-2.3],[2.3,-2.3]].forEach(([x,z])=>{const p=rbox(0.35,5.4,0.35,postMat);p.position.set(x,2.95,z);printer.add(p)});
+  const topBar=rbox(5,0.4,0.4,postMat); topBar.position.set(0,5.6,-2.3); printer.add(topBar);
+
+  // gantry (moves up), arm, head
+  const gantry=new THREE.Group(); gantry.position.y=5; printer.add(gantry);
+  const arm=rbox(5,0.28,0.32,0x3D5AFE); arm.position.set(0,0,-2.3); gantry.add(arm);
+  const rail=rbox(0.25,0.22,4.4,0x3D5AFE); rail.position.set(0,0,-0.1); gantry.add(rail);
+  const head=new THREE.Group(); gantry.add(head);
+  const hb=rbox(0.75,0.65,0.75,0xFFD23F); hb.position.y=0.55; head.add(hb);
+  const fan=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.06,24),mat(0x1B1640)); fan.rotation.z=Math.PI/2; fan.position.set(0.39,0.55,0); head.add(fan);
+  const noz=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.32,24),mat(0xC9A23A,0.3,0.6)); noz.rotation.x=Math.PI; noz.position.y=0.08; head.add(noz);
+  const glow=new THREE.PointLight(0xFF4F9A,0,1.6); glow.position.y=-0.1; head.add(glow);
+
+  // the model: a twisted vase made of layers
+  const LAYERS=64, LH=0.06, model=new THREE.Group(); model.position.y=0.62; printer.add(model);
+  const colA=new THREE.Color(0x7B4BFF), colB=new THREE.Color(0xFF4F9A);
+  const prof=t=>0.75+0.45*Math.sin(t*Math.PI*1.15+0.3)-0.18*t;
+  const layers=[];
+  for(let i=0;i<LAYERS;i++){
+    const t=i/LAYERS, r=prof(t), r2=prof((i+1)/LAYERS);
+    const g=new THREE.CylinderGeometry(r2*0.985,r,LH*0.92,8,1,false);
+    const c=colA.clone().lerp(colB,t);
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.15,flatShading:true}));
+    m.rotation.y=t*Math.PI*0.9;            // twist
+    m.position.y=i*LH+LH/2;
+    m.castShadow=true; m.visible=false; model.add(m); layers.push({m,r});
+  }
+
+  // floating toys
+  const floaters=[];
+  const addF=(geo,c,pos,s=1)=>{const me=new THREE.Mesh(geo,mat(c,.4));me.position.set(...pos);me.scale.setScalar(s);me.castShadow=true;scene.add(me);floaters.push({me,y:pos[1],o:Math.random()*6})};
+  addF(new THREE.TorusGeometry(0.35,0.15,16,40),0xFFD23F,[-3.6,4.6,0.6]);
+  addF(new THREE.IcosahedronGeometry(0.42,0),0x2ED3A0,[3.7,3.9,1.4]);
+  addF(new THREE.BoxGeometry(0.55,0.55,0.55),0xFF9A62,[-3.3,1.4,2.6]);
+  addF(new THREE.SphereGeometry(0.3,24,24),0x3D5AFE,[3.3,6.2,-1.2]);
+
+  const layerTxt=document.getElementById('layerTxt'), bar=document.getElementById('bar');
+  let prog=0, hold=0, lastShown=-1, ang=0;
+  function resize(){const w=stage.clientWidth;renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}
+  addEventListener('resize',resize); resize();
+
+  let mx=0,my=0;
+  stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+  stage.addEventListener('pointerleave',()=>{mx=my=0});
+
+  if(reduce){prog=LAYERS}
+  let last=performance.now(), visible=true;
+  new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(stage);
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(!visible) return;
+    const dt=Math.max(0,Math.min(0.05,(now-last)/1000)); last=now;
+    if(!reduce){
+      if(prog<LAYERS){prog+=dt*9}
+      else{hold+=dt; if(hold>3.2){hold=0;prog=0}}
+    }
+    const n=Math.max(0,Math.min(LAYERS,Math.floor(prog)));
+    if(n!==lastShown){layers.forEach((l,i)=>l.m.visible=i<n);lastShown=n;
+      layerTxt.textContent=n>=LAYERS?'Done! Ready to ship ✨':`Layer ${n} / ${LAYERS}`;
+      bar.style.width=(n/LAYERS*100)+'%';}
+    const printing=prog<LAYERS && !reduce;
+    const cur=layers[Math.min(n,LAYERS-1)];
+    const zTop=0.62+n*LH;
+    gantry.position.y=THREE.MathUtils.lerp(gantry.position.y, printing? zTop+0.14 : 5.0, printing?0.2:0.04);
+    if(printing){ang+=dt*14; const rr=cur.r; head.position.x=Math.cos(ang)*rr; head.position.z=Math.sin(ang)*rr; rail.position.x=head.position.x}
+    else{head.position.x*=0.94;head.position.z*=0.94;rail.position.x=head.position.x}
+    glow.intensity=printing?1.2+Math.sin(now*0.03)*0.3:0;
+    // display spin
+    printer.rotation.y=Math.sin(now*0.00025)*0.5 + mx*0.6;
+    model.rotation.y = printing?0:model.rotation.y+dt*0.8;
+    cam.position.y=8+my*-1.5;
+    cam.lookAt(0,2.6,0);
+    floaters.forEach(f=>{f.me.position.y=f.y+Math.sin(now*0.0012+f.o)*0.25;f.me.rotation.x+=dt*0.4;f.me.rotation.y+=dt*0.6});
+    renderer.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
