@@ -1,5 +1,5 @@
 /*!
- * AI Agent Domination FAQ Chatbot
+ * YoRo 3D FAQ Chatbot
  * Answers ONLY from the approved answers below. No server or API key needed.
  * Embed on any website:  <script src="faq-chatbot.js" defer></script>
  * To change an answer, edit the APPROVED_FAQ list and re-upload this file.
@@ -8,78 +8,81 @@
   "use strict";
 
   var CONFIG = {
-    title: "AI Agent Domination Help",
-    subtitle: "Ask me about the program",
-    color: "#6d28d9",
-    welcome: "Hi there! 👋 I can answer questions about the AI Agent Domination program by Coach Shweta Gupta. What would you like to know?",
-    fallback: "I cannot find it in our FAQ. Please contact us on our Whatsapp number mentioned in the website",
-    suggestions: ["Can beginners join?", "Do I need coding?", "What is the schedule?", "What are the bonuses?"]
+    title: "YoRo 3D Help",
+    subtitle: "Ask me about prints, orders and services",
+    color: "#5b3df5",
+    welcome: "Hi there! 👋 I'm the YoRo 3D helper. Ask me about our shop, custom printing, materials, shipping or pricing.",
+    fallback: "I cannot find it in our FAQ. Please contact us at hello@yoro3d.example or book a free 15-minute call on our website.",
+    suggestions: ["How does custom printing work?", "Which materials do you use?", "How fast do you ship?", "Do you do bulk orders?"]
   };
 
-  // ---- Approved answers (from the program details PDF) ----
+  // ---- Approved answers (from the YoRo 3D website) ----
   // keys: words or phrases that point to this answer. Longer phrases score higher.
   var APPROVED_FAQ = [
-    { q: "What is AI Agent Domination?",
-      keys: ["program", "course", "about", "ai agent domination", "domination", "overview", "details"],
-      a: "AI Agent Domination is a 3-month, no-code program by Coach Shweta Gupta. It has live and recorded sessions where you learn to build secure AI agents, upskill your career and explore income opportunities. You get 15+ AI agent projects and modules, 200+ hours of learning, and 1 year of access and support." },
-    { q: "Can beginners join?",
-      keys: ["beginner", "new to ai", "fresher", "no experience", "start from scratch", "basic", "newbie"],
-      a: "Yes! The program is hands-on and beginner-friendly, with step-by-step guidance in every session." },
-    { q: "Do I need to know coding?",
-      keys: ["coding", "code", "programming", "programmer", "technical background", "no-code", "low-code", "developer"],
-      a: "No coding is needed. You build with no-code and low-code tools, and the coach guides you all the way." },
-    { q: "What if I miss a live session?",
-      keys: ["miss", "missed", "missed class", "missed session", "recording", "recorded", "replay", "absent", "can't attend", "cannot attend"],
-      a: "No worries. Every session is recorded, so you can watch it later and bring your questions to the next doubt-clearing session." },
-    { q: "Can I join while working full-time?",
-      keys: ["full-time", "full time", "working", "job", "busy", "work hours", "weekend"],
-      a: "Yes. There are two live sessions a week (Tuesday and Saturday), and recordings help you catch up at your own pace." },
-    { q: "Is earning money guaranteed?",
-      keys: ["guarantee", "guaranteed", "earn", "earning", "income", "money", "make money", "result"],
-      a: "No, earnings are not guaranteed. Results depend on your effort, skills and market demand, and individual results vary. The program does teach you how to build AI solutions for businesses, freelancing, pricing and AI consulting." },
-    { q: "Are there any extra costs?",
-      keys: ["extra cost", "additional cost", "hidden", "tool cost", "subscription", "pay extra", "extra"],
-      a: "n8n access is included for 3 months. For any other tool costs, please ask us on WhatsApp." },
-    { q: "What is the weekly schedule?",
-      keys: ["schedule", "timing", "time", "when", "tuesday", "saturday", "live", "ist", "uae", "weekly"],
-      a: "Tuesday: account setup and doubt clearing at 6:30 PM IST (5:00 PM UAE). Saturday: live project building at 4:00 PM IST (2:30 PM UAE). Recordings and community support are available any time during your 1-year access." },
-    { q: "How long do I get access?",
-      keys: ["access", "how long", "duration", "validity", "months", "year", "lifetime", "expire"],
-      a: "The program runs for 3 months, and you get 1 year of program access and support, plus 3 months of n8n access. There are 200+ hours of live and recorded learning." },
-    { q: "What will I build and learn?",
-      keys: ["learn", "build", "project", "agents", "modules", "curriculum", "syllabus", "topics", "what you get", "included", "include", "rag", "voice", "whatsapp bot", "telegram"],
-      a: "You build 15+ AI agent projects, including: an Intelligent Custom Agent (with a database), a Business Analyst Agent, a Content Automation Agent (text, image and video for LinkedIn and YouTube), a Telegram and WhatsApp Automation Agent, a Voice Calling Agent, a LinkedIn Lead / Hiring Manager Agent, a RAG FAQ Agent and an Intelligent Email Sorter. You also learn Claude essentials, prompt and context engineering, debugging, MCP servers, vibe coding and deployment, security, and AI monetization like finding your first client and remote AI jobs." },
-    { q: "Which tools will I use?",
-      keys: ["tool", "tools", "n8n", "claude", "copilot", "software", "platform", "kloudbean", "mcp"],
-      a: "You learn with n8n, Claude, Microsoft Copilot Studio and other relevant tools, plus MCP servers and vibe coding. n8n access is included for 3 months." },
-    { q: "What are the bonuses?",
-      keys: ["bonus", "bonuses", "free", "prompts", "json", "template", "workshop", "offer"],
-      a: "If you enrol during the workshop, you get 4 bonuses: (1) n8n application access for 3 months, (2) Deploy & Monetize Your Apps with Kloudbean, plus GenAI & Prompt Engineering, (3) a Completion Certificate & Agentathon, and (4) 4,000 prompts plus JSON templates of all workflows and full guides." },
-    { q: "Do I get a certificate?",
-      keys: ["certificate", "certification", "certified", "agentathon"],
-      a: "Yes. You can earn a completion certificate and take part in the Agentathon (this is one of the bonuses when you enrol during the workshop)." },
-    { q: "Who is the coach?",
-      keys: ["coach", "shweta", "gupta", "trainer", "teacher", "mentor", "instructor", "who teaches"],
-      a: "Your coach is Shweta Gupta, an AI Agents Coach with 15+ years of enterprise technology experience (Huawei, Tata Technologies, Cisco, Technia Sweden). She has trained 5,000+ professionals, delivered 300+ live sessions, and is recognised as a Top 5 Female AI Agents Coach in India. She is also an Amazon bestselling author of \"LinkedIn Mastery for Professionals\"." },
-    { q: "Who is this program for?",
-      keys: ["who is it for", "who is this for", "who can join", "eligible", "eligibility", "suitable", "for me", "professional", "freelancer", "entrepreneur", "business owner", "hr", "marketing", "finance", "manager", "analyst"],
-      a: "It is for working professionals (IT, project managers, HR, finance, marketing, operations, business analysts, developers) who want to upskill, and for freelancers, consultants, business owners, aspiring AI entrepreneurs and side-income seekers. It is best if you are ready to practice." },
-    { q: "How do I get my doubts cleared?",
-      keys: ["doubt", "doubts", "question", "stuck", "help", "support", "error", "troubleshoot", "community"],
-      a: "Doubts are cleared every Tuesday and Saturday in live sessions. You also get troubleshooting support and a supportive community during your 1-year access." },
-    { q: "What are the two paths?",
-      keys: ["path", "career", "upskill", "upskilling", "monetization", "monetize", "freelancing", "consulting", "opportunit"],
-      a: "One program, two paths using the same AI skills. Path 1, Career Upskilling: learn AI automation, build practical agents and boost productivity at work. Path 2, AI Monetization: build AI solutions for businesses, explore freelancing and consulting, and learn solution pricing. Attend at least 5 live sessions and build along, and you can start building your own agents with confidence." },
-    { q: "How do I enrol?",
-      keys: ["enrol", "enroll", "enrolment", "enrollment", "register", "sign up", "signup", "join", "admission", "buy"],
-      a: "You can enrol here: https://coachshwetagupta.com/enrol. For any questions, message us on WhatsApp." },
+    { q: "What is YoRo 3D?",
+      keys: ["yoro", "about", "who are you", "studio", "company", "what do you do"],
+      a: "YoRo 3D is an independent 3D print studio. You can shop ready-to-ship 3D printed models, or send us your file and we'll design, print and finish it for you. Same-week delivery, any color you like." },
+    { q: "How does custom printing work?",
+      keys: ["custom", "how it works", "how does it work", "upload", "my file", "stl", "obj", "3mf", "print my", "process", "steps"],
+      a: "It takes 4 steps: (1) Upload a 3D file (.STL, .OBJ or .3MF) or describe your idea. (2) Get a quote and pick material, color, finish and quantity. (3) We print, clean and check it by hand, and send you photos before it ships. (4) It's packed plastic-free and shipped tracked, usually within 48 hours." },
+    { q: "I don't have a 3D file. Can you design it?",
+      keys: ["no file", "don't have a file", "design", "modeling", "modelling", "model it", "sketch", "photo", "idea", "cad"],
+      a: "Yes! Send us a sketch, photo or idea. Our designers model it in CAD and send previews for you to approve. 3D modeling and design starts from $45." },
+    { q: "Which materials do you use?",
+      keys: ["material", "materials", "pla", "petg", "resin", "tpu", "nylon", "carbon", "filament", "sla", "fdm"],
+      a: "We print in PLA (everyday, matte), PETG (tough, good outdoors), Resin (ultra-detail), TPU (flexible) and Nylon CF (engineering grade). We use FDM and high-detail resin (SLA) printers, with 30+ materials and colors." },
+    { q: "What colors are available?",
+      keys: ["color", "colour", "colors", "colours", "red", "blue", "green", "black", "white", "yellow", "pink", "purple", "orange", "grey", "gray", "gold", "silver"],
+      a: "Any color you like! We have 30+ materials and colors, and you can pick your color when you order or get a quote." },
+    { q: "How big can you print?",
+      keys: ["size", "big", "large", "build volume", "dimension", "maximum", "detail", "precision", "layer height", "resolution"],
+      a: "Our build volume goes up to 50 × 50 × 50 cm, with layer heights down to 0.025 mm for fine detail." },
+    { q: "How much does it cost?",
+      keys: ["price", "cost", "how much", "pricing", "quote", "estimate", "charge", "rate"],
+      a: "Use the Instant quote calculator on our homepage: pick material, size, finish and quantity to see an estimate. You'll get an exact price after we check your file, usually within an hour. As a guide: rapid prototyping from $25, painting and finishing from $15, 3D modeling and design from $45." },
+    { q: "How fast will I get my order?",
+      keys: ["fast", "how long", "delivery", "deliver", "turnaround", "when will", "ship", "shipping time", "days", "quick"],
+      a: "Most orders ship tracked within about 48 hours (our average turnaround is 48h), with same-week delivery. Custom name keychains ship in 24 hours, and rapid prototypes go from CAD to your hands in 24–48 hours." },
+    { q: "How much is shipping?",
+      keys: ["shipping", "shipping cost", "shipping fee", "free shipping", "shipping free", "free", "delivery charge", "postage"],
+      a: "Shipping is free on orders over $50. Below that, shipping is $4.99. All orders ship tracked in plastic-free packaging." },
+    { q: "Do you have a discount code?",
+      keys: ["discount", "coupon", "promo", "code", "offer", "sale", "ply10", "newsletter", "discount code"],
+      a: "Yes! Use code PLY10 for 10% off in the cart. You can also join our newsletter to get new model drops and 10% off your first order." },
+    { q: "What can I buy in the shop?",
+      keys: ["shop", "products", "buy", "catalog", "models", "home decor", "kitchen", "office", "lighting", "lamp", "keychain", "vase", "planter"],
+      a: "Our shop has 850+ ready-to-ship models in Home Decor, Kitchen Gadgets, Office Organizers, Light Fixtures and Custom Keychains. Every piece is printed to order, sanded and quality checked by hand. Browse them on the Products page, or visit our Etsy store." },
+    { q: "Can I get a custom name keychain?",
+      keys: ["keychain", "name keychain", "personalised", "personalized", "gift"],
+      a: "Yes! Custom name keychains are 2-color prints with your name, and they ship in 24 hours. Find them in the Custom Keychains category of our shop." },
+    { q: "Do you do bulk or batch orders?",
+      keys: ["bulk", "batch", "wholesale", "production", "1000", "merch", "volume", "many units", "large order"],
+      a: "Yes. We run small-batch production from 10 to 1,000 units for your product, merch or Etsy shop, with volume pricing (up to 40% off). Use the Bulk Order button at the top of the site to request a quote." },
+    { q: "Do you do prototyping?",
+      keys: ["prototype", "prototyping", "prototypes", "startup", "enclosure", "test fit"],
+      a: "Yes. Rapid prototyping lets you test fit, form and function fast, going from CAD to a part in your hands in 24–48 hours. It starts from $25." },
+    { q: "Do you paint or finish prints?",
+      keys: ["paint", "painting", "finish", "finishing", "sanding", "primer", "smoothing", "cosplay", "prop"],
+      a: "Yes. We offer sanding, priming, hand painting and smoothing for display-ready pieces and cosplay props. Painting and finishing starts from $15." },
+    { q: "What is your return policy?",
+      keys: ["return", "returns", "refund policy", "exchange"],
+      a: "We offer 30-day returns, and checkout is secure. For help with a specific order, please email hello@yoro3d.example." },
+    { q: "Where else can I find you?",
+      keys: ["etsy", "amazon", "ebay", "shopify", "printables", "instagram", "tiktok", "social"],
+      a: "You can also find us on Etsy, Amazon, eBay, Shopify and Printables, and follow us on Instagram and TikTok." },
+    { q: "Can I talk to someone?",
+      keys: ["call", "book", "talk", "meeting", "consult", "speak", "human", "person"],
+      a: "Yes! Book a free 15-minute video call from our homepage. We'll talk through your idea, materials, timeline and budget. No pressure, no sales pitch." },
     { q: "How can I contact you?",
-      keys: ["contact", "whatsapp", "phone", "number", "call", "reach", "talk"],
-      a: "You can reach us on WhatsApp at +91 77386 33354." }
+      keys: ["contact", "email", "mail", "reach", "hours", "open", "support"],
+      a: "Email us at hello@yoro3d.example. We're available Monday to Friday, 9:00–18:00." },
+    { q: "Is it eco-friendly?",
+      keys: ["eco", "plastic-free", "packaging", "renewable", "green", "sustainable", "environment"],
+      a: "Yes. We print with renewable energy and ship in plastic-free packaging." }
   ];
 
   // Personal or account questions always go to the team.
-  var PERSONAL = ["my payment", "my account", "my order", "refund", "my login", "my password", "my certificate status", "invoice", "my batch", "my access"];
+  var PERSONAL = ["my payment", "my account", "my order", "my refund", "my login", "my password", "my parcel", "my package", "invoice", "track my", "where is my"];
   var STOP = "a an the is are am i me do does can could will would should to of for in on at it this that and or my you your we our with about be have has what how".split(" ");
 
   function norm(s) { return (" " + s.toLowerCase().replace(/[^a-z0-9+\- ]+/g, " ").replace(/\s+/g, " ") + " "); }
@@ -92,7 +95,7 @@
     var t = norm(text);
     if (t.trim().length < 2) return null;
     for (var p = 0; p < PERSONAL.length; p++) if (t.indexOf(" " + PERSONAL[p]) >= 0) return null;
-    if (/^ *(hi|hello|hey|namaste|good (morning|evening|afternoon)) *$/.test(t)) return { a: "Hello! 😊 Ask me anything about the AI Agent Domination program." };
+    if (/^ *(hi|hello|hey|namaste|good (morning|evening|afternoon)) *$/.test(t)) return { a: "Hello! 😊 Ask me anything about YoRo 3D." };
     if (/^ *(thanks|thank you|thx|ok|okay|great) *$/.test(t)) return { a: "You're welcome! Feel free to ask anything else." };
     var tw = words(text), best = null, bestScore = 0;
     APPROVED_FAQ.forEach(function (item) {

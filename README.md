@@ -11,7 +11,7 @@ Website for YoRo 3D, a 3D printing studio that sells printed products and offers
 
 - `assets/shop.js`: product catalog, product illustrations, and the cart. Both pages share the cart, which is saved in the browser's `localStorage`.
 - `assets/logo.svg`: logo (placeholder).
-- `assets/faq-chatbot.js`: FAQ chat button shown on both pages. It answers only from the approved answers in its `APPROVED_FAQ` list; anything else gets a WhatsApp fallback reply. Edit that list to change answers.
+- `assets/faq-chatbot.js`: FAQ chat button shown on both pages. It answers only from the approved answers in its `APPROVED_FAQ` list; anything else gets a reply pointing to email or a free call. Edit that list to change answers.
 
 ## Run locally
 
